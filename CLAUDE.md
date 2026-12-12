@@ -18,9 +18,9 @@
 - Làm xong một bước thì **dừng lại**, tóm tắt những gì đã làm và đề xuất bước tiếp theo. Chỉ làm tiếp khi mình đồng ý.
 - Yêu cầu chưa rõ hoặc có nhiều cách làm thì **hỏi lại**, không tự đoán.
 
-### 2. Ghi lại mọi thay đổi vào README (Vibe Coding Log)
+### 2. Ghi lại mọi thay đổi vào Vibe Coding Log
 
-- Mọi thay đổi đều phải ghi vào mục **`## Vibe Coding Log`** trong `README.md`, kể cả thay đổi nhỏ.
+- Mọi thay đổi đều phải ghi vào cuối file `docs/vibe-coding-log.md`, kể cả thay đổi nhỏ. **Không** ghi log vào `README.md`.
 - Cập nhật log **ngay sau mỗi bước**, trước khi báo là đã xong.
 - Mỗi mục log dùng mẫu sau:
 
@@ -95,9 +95,10 @@ Trạng thái đăng nhập **không** dùng fixture mà dùng setup project: `t
 ├── models/           # Data model (class nhận data qua constructor, ví dụ User)
 ├── test-data/        # Dữ liệu test (users, products, checkout info, error messages)
 ├── utils/            # Hàm dùng chung, nhận locator từ page chứ không tự khai báo (ví dụ clickRemoveButton, parsePrice)
+├── docs/             # vibe-coding-log.md
 ├── playwright.config.ts
 ├── CLAUDE.md
-└── README.md         # Hướng dẫn chạy + Vibe Coding Log
+└── README.md         # Giới thiệu ngắn bằng tiếng Anh cho người xem repo
 ```
 
 ## Lệnh thường dùng

@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { Locale } from '../locales';
 import { BasePage } from './BasePage';
 import { HeaderComponent } from './components/HeaderComponent';
 
@@ -11,12 +12,12 @@ export class CheckoutCompletePage extends BasePage {
   private readonly confirmationMessage: Locator;
   private readonly backHomeButton: Locator;
 
-  constructor(page: Page) {
+  constructor(page: Page, text: Locale) {
     super(page);
-    this.header = new HeaderComponent(page);
-    this.title = page.getByText('Checkout: Complete!', { exact: true });
+    this.header = new HeaderComponent(page, text);
+    this.title = page.getByText(text.checkoutComplete.title, { exact: true });
     this.confirmationMessage = page.getByRole('heading', { level: 2 });
-    this.backHomeButton = page.getByRole('button', { name: 'Back Home' });
+    this.backHomeButton = page.getByRole('button', { name: text.checkoutComplete.backHome });
     this.pageIdentifier = this.title;
   }
 

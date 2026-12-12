@@ -19,3 +19,7 @@ export async function getQuantity(quantity: Locator): Promise<number> {
 export function parsePrice(text: string): number {
   return Number(text.split('$')[1]);
 }
+
+export function startsWith(text: string): RegExp {
+  return new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+}

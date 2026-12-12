@@ -1,13 +1,15 @@
 import { Locator, Page } from '@playwright/test';
+import { Locale } from '../../locales';
+import { startsWith } from '../../utils/elementUtils';
 
 export class HeaderComponent {
   private readonly menuButton: Locator;
   private readonly cartButton: Locator;
   private readonly cartBadge: Locator;
 
-  constructor(private readonly page: Page) {
-    this.menuButton = page.getByRole('button', { name: 'Open Menu' });
-    this.cartButton = page.getByRole('button', { name: /^Cart/ });
+  constructor(page: Page, text: Locale) {
+    this.menuButton = page.getByRole('button', { name: text.header.openMenu });
+    this.cartButton = page.getByRole('button', { name: startsWith(text.header.cart) });
     this.cartBadge = page.getByTestId('shopping-cart-badge');
   }
 

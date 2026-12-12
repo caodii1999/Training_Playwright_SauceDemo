@@ -421,3 +421,16 @@
 - **Claude đã làm:** Viết lại mô tả của 11 `test.step` trong TC01 và TC02 theo dạng `Step N: thao tác | VP: điều cần kiểm tra`. Tên sản phẩm, số lượng và thông báo lấy từ biến trong test nên luôn khớp với data. Step chỉ có thao tác thì không ghi VP. Không đổi logic test. Chạy toàn bộ: 67/67 pass.
 - **File thay đổi:** `tests/regression/tc01-checkout-happy-path.spec.ts`, `tests/regression/tc02-checkout-multiple-products.spec.ts`, `docs/vibe-coding-log.md` (sửa)
 - **Vấn đề / chỉnh sửa lại:** Không có.
+
+### Bước 47 — Tách chữ trong locator ra file JSON theo ngôn ngữ
+- **Ngày:** 2026-12-12
+- **Yêu cầu của mình (prompt):** Truyền locator bằng JSON để dự trù web có nhiều ngôn ngữ.
+- **Claude đã làm:**
+  - Tạo `locales/en.json` chứa chữ hiển thị dùng trong locator, và `locales/index.ts` khai báo các ngôn ngữ. Thiếu key ở một ngôn ngữ thì TypeScript báo lỗi.
+  - Tạo `fixtures/locale.fixture.ts` với option `language` (mặc định `en`) và fixture `text`. Các page và `HeaderComponent` nhận `text` qua constructor.
+  - Thêm `startsWith()` vào `elementUtils` thay cho các regex viết cứng như `/^Total:/`.
+  - Chạy toàn bộ: 67/67 pass. Giả lập Saucedemo tiếng Việt bằng file tạm (đã xoá): TC01 pass trên cả 3 project khi chọn `vi`, và fail khi để `en`.
+- **File thay đổi:** `locales/en.json`, `locales/index.ts`, `fixtures/locale.fixture.ts` (tạo mới); `fixtures/pages.fixture.ts`, 6 page trong `pages/`, `pages/components/HeaderComponent.ts`, `utils/elementUtils.ts`, `tsconfig.json`, `CLAUDE.md`, `README.md` (sửa)
+- **Vấn đề / chỉnh sửa lại:**
+  - Chỉ đưa chữ vào JSON, không đưa cả locator, để locator vẫn nằm trong page class.
+  - Chữ trong `test-data/` (thông báo, nhãn sắp xếp, tên sản phẩm) chưa tách theo ngôn ngữ.

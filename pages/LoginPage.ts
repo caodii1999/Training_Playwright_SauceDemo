@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { Locale } from '../locales';
 import { User } from '../models/User';
 import { BasePage } from './BasePage';
 
@@ -12,13 +13,13 @@ export class LoginPage extends BasePage {
   private readonly errorMessage: Locator;
   private readonly dismissErrorButton: Locator;
 
-  constructor(page: Page) {
+  constructor(page: Page, text: Locale) {
     super(page);
-    this.usernameInput = page.getByRole('textbox', { name: 'Username' });
-    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
-    this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.usernameInput = page.getByRole('textbox', { name: text.login.username });
+    this.passwordInput = page.getByRole('textbox', { name: text.login.password });
+    this.loginButton = page.getByRole('button', { name: text.login.login });
     this.errorMessage = page.getByRole('alert');
-    this.dismissErrorButton = page.getByRole('button', { name: 'Dismiss error' });
+    this.dismissErrorButton = page.getByRole('button', { name: text.common.dismissError });
     this.pageIdentifier = this.loginButton;
   }
 

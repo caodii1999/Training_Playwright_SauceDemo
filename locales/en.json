@@ -1,0 +1,44 @@
+{
+  "common": {
+    "addToCart": "Add to cart",
+    "remove": "Remove",
+    "cancel": "Cancel",
+    "dismissError": "Dismiss error"
+  },
+  "header": {
+    "openMenu": "Open Menu",
+    "cart": "Cart"
+  },
+  "login": {
+    "username": "Username",
+    "password": "Password",
+    "login": "Login"
+  },
+  "inventory": {
+    "title": "Products",
+    "sort": "Sort products"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "continueShopping": "Continue Shopping",
+    "checkout": "Checkout"
+  },
+  "checkoutInformation": {
+    "title": "Checkout: Your Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "postalCode": "Zip/Postal Code",
+    "continue": "Continue"
+  },
+  "checkoutOverview": {
+    "title": "Checkout: Overview",
+    "itemTotal": "Item total:",
+    "tax": "Tax:",
+    "total": "Total:",
+    "finish": "Finish"
+  },
+  "checkoutComplete": {
+    "title": "Checkout: Complete!",
+    "backHome": "Back Home"
+  }
+}

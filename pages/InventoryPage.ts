@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { Locale } from '../locales';
 import { Product } from '../models/Product';
 import { SortOption } from '../models/SortOption';
 import { clickRemoveButton, parsePrice } from '../utils/elementUtils';
@@ -19,11 +20,11 @@ export class InventoryPage extends BasePage {
   private readonly addToCartButtonAt: (index: number) => Locator;
   private readonly removeButton: (product: Product) => Locator;
 
-  constructor(page: Page) {
+  constructor(page: Page, text: Locale) {
     super(page);
-    this.header = new HeaderComponent(page);
-    this.title = page.getByText('Products', { exact: true });
-    this.sortDropdown = page.getByRole('combobox', { name: 'Sort products' });
+    this.header = new HeaderComponent(page, text);
+    this.title = page.getByText(text.inventory.title, { exact: true });
+    this.sortDropdown = page.getByRole('combobox', { name: text.inventory.sort });
     this.item = (product) =>
       page
         .getByTestId('inventory-item')
@@ -31,11 +32,11 @@ export class InventoryPage extends BasePage {
     this.itemName = (product) => this.item(product).getByTestId('inventory-item-name');
     this.itemPrice = (product) => this.item(product).getByTestId('inventory-item-price');
     this.addToCartButton = (product) =>
-      this.item(product).getByRole('button', { name: 'Add to cart' });
+      this.item(product).getByRole('button', { name: text.common.addToCart });
     this.addToCartButtonAt = (index) =>
-      page.getByTestId('inventory-item').nth(index).getByRole('button', { name: 'Add to cart' });
+      page.getByTestId('inventory-item').nth(index).getByRole('button', { name: text.common.addToCart });
     this.removeButton = (product) =>
-      this.item(product).getByRole('button', { name: 'Remove' });
+      this.item(product).getByRole('button', { name: text.common.remove });
     this.pageIdentifier = this.title;
   }
 

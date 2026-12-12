@@ -1,6 +1,7 @@
 import { Locator, Page } from '@playwright/test';
+import { Locale } from '../locales';
 import { Product } from '../models/Product';
-import { getQuantity, parsePrice } from '../utils/elementUtils';
+import { getQuantity, parsePrice, startsWith } from '../utils/elementUtils';
 import { BasePage } from './BasePage';
 import { HeaderComponent } from './components/HeaderComponent';
 
@@ -17,20 +18,20 @@ export class CheckoutOverviewPage extends BasePage {
   private readonly finishButton: Locator;
   private readonly cancelButton: Locator;
 
-  constructor(page: Page) {
+  constructor(page: Page, text: Locale) {
     super(page);
-    this.header = new HeaderComponent(page);
-    this.title = page.getByText('Checkout: Overview', { exact: true });
+    this.header = new HeaderComponent(page, text);
+    this.title = page.getByText(text.checkoutOverview.title, { exact: true });
     this.itemQuantity = (product) =>
       page
         .getByTestId('inventory-item')
         .filter({ has: page.getByText(product.name, { exact: true }) })
         .getByTestId('item-quantity');
-    this.itemTotal = page.getByText(/^Item total:/);
-    this.tax = page.getByText(/^Tax:/);
-    this.total = page.getByText(/^Total:/);
-    this.finishButton = page.getByRole('button', { name: 'Finish' });
-    this.cancelButton = page.getByRole('button', { name: 'Cancel' });
+    this.itemTotal = page.getByText(startsWith(text.checkoutOverview.itemTotal));
+    this.tax = page.getByText(startsWith(text.checkoutOverview.tax));
+    this.total = page.getByText(startsWith(text.checkoutOverview.total));
+    this.finishButton = page.getByRole('button', { name: text.checkoutOverview.finish });
+    this.cancelButton = page.getByRole('button', { name: text.common.cancel });
     this.pageIdentifier = this.title;
   }
 

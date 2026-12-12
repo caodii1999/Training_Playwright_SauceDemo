@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { Locale } from '../locales';
 import { CheckoutInfo } from '../models/CheckoutInfo';
 import { BasePage } from './BasePage';
 import { HeaderComponent } from './components/HeaderComponent';
@@ -17,17 +18,17 @@ export class CheckoutInformationPage extends BasePage {
   private readonly errorMessage: Locator;
   private readonly dismissErrorButton: Locator;
 
-  constructor(page: Page) {
+  constructor(page: Page, text: Locale) {
     super(page);
-    this.header = new HeaderComponent(page);
-    this.title = page.getByText('Checkout: Your Information', { exact: true });
-    this.firstNameInput = page.getByRole('textbox', { name: 'First Name' });
-    this.lastNameInput = page.getByRole('textbox', { name: 'Last Name' });
-    this.postalCodeInput = page.getByRole('textbox', { name: 'Zip/Postal Code' });
-    this.continueButton = page.getByRole('button', { name: 'Continue' });
-    this.cancelButton = page.getByRole('button', { name: 'Cancel' });
+    this.header = new HeaderComponent(page, text);
+    this.title = page.getByText(text.checkoutInformation.title, { exact: true });
+    this.firstNameInput = page.getByRole('textbox', { name: text.checkoutInformation.firstName });
+    this.lastNameInput = page.getByRole('textbox', { name: text.checkoutInformation.lastName });
+    this.postalCodeInput = page.getByRole('textbox', { name: text.checkoutInformation.postalCode });
+    this.continueButton = page.getByRole('button', { name: text.checkoutInformation.continue });
+    this.cancelButton = page.getByRole('button', { name: text.common.cancel });
     this.errorMessage = page.getByRole('alert');
-    this.dismissErrorButton = page.getByRole('button', { name: 'Dismiss error' });
+    this.dismissErrorButton = page.getByRole('button', { name: text.common.dismissError });
     this.pageIdentifier = this.title;
   }
 

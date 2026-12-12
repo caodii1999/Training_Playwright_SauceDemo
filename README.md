@@ -18,6 +18,7 @@ tests/
   auth.setup.ts  logs in once and shares the session
 pages/           page objects: locators and actions
 fixtures/        page objects and test data injected into tests
+locales/         UI text per language (JSON), used by the locators
 models/          types such as User and Product
 test-data/       users, products, expected messages
 utils/           shared helpers
